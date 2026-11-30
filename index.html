@@ -102,8 +102,8 @@ h1 .g,h2 .g{font-weight:800}
 @keyframes logoBob{50%{translate:0 -10px}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 70%,var(--bg) 100%),linear-gradient(90deg,rgba(2,8,26,.85) 0%,rgba(2,8,26,.55) 38%,transparent 60%)}
 .siren{position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(110px);z-index:-1;opacity:.35;pointer-events:none;mix-blend-mode:screen}
-.siren.b{background:#1f5fff;left:42%;top:12%;animation:sirenB 2.4s ease-in-out infinite}
-.siren.r{background:#1e78ff;right:-8%;top:20%;animation:sirenR 2.4s ease-in-out infinite}
+.siren.b{background:#1f5fff;left:42%;top:100px;animation:sirenB 2.4s ease-in-out infinite}
+.siren.r{background:#1e78ff;right:-8%;top:170px;animation:sirenR 2.4s ease-in-out infinite}
 @keyframes sirenB{0%,100%{opacity:.5}50%{opacity:.12}}
 @keyframes sirenR{0%,100%{opacity:.12}50%{opacity:.5}}
 .hero .wrap{position:relative;padding-top:56px;padding-bottom:70px}
@@ -739,7 +739,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
         <span>Sem limite de idade</span>
         <span><img src="img/avatar-ismael.webp" alt="" width="22" height="22" fetchpriority="low" decoding="async">@profismaelsouto</span>
       </div>
-      <img class="mlogo rv" src="img/logo-gm-marica.webp" alt="Guarda Municipal de Maricá" width="1024" height="341" decoding="async">
+      <img class="mlogo rv" src="img/logo-gm-marica.webp" srcset="img/logo-gm-marica-340.webp 340w, img/logo-gm-marica.webp 680w" sizes="(max-width:600px) 260px, 340px" alt="Guarda Municipal de Maricá" width="1024" height="341" decoding="async">
       <h1 class="rv d1">A sua chance de vestir a farda e ganhar <span class="g">R$ 9.530,00 por mês.</span> Sem limite de idade.</h1>
       <p class="sub">O salário vai chegar a <b>R$ 11.000,00</b>. E você não precisa estudar 8 horas por dia para passar. Através de uma Mentoria Específica, o curso que mais aprova <b>Guardas Municipais no RJ</b> vai te dar a rota exata: nós diremos o que, como e quando estudar.</p>
       <div class="cta-row">
@@ -767,10 +767,11 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
 </div>
 </div>
 
+<main>
 <!-- ================= EDITAL ================= -->
 <section class="edital pad" id="edital">
   <div class="wrap">
-    <div class="mgal"><img src="img/marica-1.webp" alt="Guarda Municipal de Maricá" loading="lazy" decoding="async" width="800" height="514"><img src="img/marica-2.webp" alt="Guarda Municipal de Maricá" loading="lazy" decoding="async" width="800" height="514"><img src="img/marica-3.webp" alt="Guarda Municipal de Maricá" loading="lazy" decoding="async" width="800" height="514"></div>
+    <div class="mgal"><img src="img/marica-1.webp" srcset="img/marica-1-480.webp 480w, img/marica-1.webp 800w" sizes="(max-width:700px) 92vw, 370px" alt="Guarda Municipal de Maricá" loading="lazy" decoding="async" width="800" height="514"><img src="img/marica-2.webp" srcset="img/marica-2-480.webp 480w, img/marica-2.webp 800w" sizes="(max-width:700px) 92vw, 370px" alt="Guarda Municipal de Maricá" loading="lazy" decoding="async" width="800" height="514"><img src="img/marica-3.webp" srcset="img/marica-3-480.webp 480w, img/marica-3.webp 800w" sizes="(max-width:700px) 92vw, 370px" alt="Guarda Municipal de Maricá" loading="lazy" decoding="async" width="800" height="514"></div>
     <div class="ed-head">
       <div>
         <span class="eyebrow rv">// edital confirmado</span>
@@ -839,7 +840,6 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
       <div class="pstep">
         <span class="ptag2">ANTES DO EDITAL</span>
         <div class="pshot" id="provaBox">
-          <img id="provaImg" alt="Previsão do Prof. Ismael para a GM de Duque de Caxias" loading="lazy" decoding="async" hidden>
           <div class="ppost" id="provaPh">
             <div class="pph"><img src="img/avatar-ismael.webp" alt="" width="36" height="36" loading="lazy"><span><b>profismaelsouto</b><small>Previsão · GM Duque de Caxias</small></span></div>
             <p>“Essas são as matérias que a <b>IDIB</b> vai cobrar na GM de Duque de Caxias.”</p>
@@ -1048,13 +1048,13 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
       <h2 class="rv d1" style="font-size:clamp(28px,3.4vw,40px)">O que você vai receber:</h2>
       <div class="counts rv d2"><span><b>7</b> recursos</span><span><b>Mentoria</b> de estudos</span><span><b>1</b> plataforma</span></div>
       <div class="rcards">
-        <div class="rcard rv"><div class="rimg"><img src="img/oferta-curso.webp" alt="Curso completo MARICÁ" loading="lazy" decoding="async"></div><div class="rb"><h3>Curso completo MARICÁ</h3><p>Aulas teóricas e de exercícios novas, gravadas especificamente para este curso, com conteúdo exclusivo e atualizado.</p><s>R$ 1.497</s></div></div>
-        <div class="rcard rv d1"><div class="rimg"><img src="img/oferta-questoes.webp" alt="Banco de Questões Próprio" loading="lazy" decoding="async"></div><div class="rb"><h3>Banco de Questões Próprio</h3><p>Chega de pagar fortuna em plataformas: banco de questões exclusivo para identificar seus erros e evoluir até a prova.</p><s>R$ 297</s></div></div>
-        <div class="rcard rv"><div class="rimg"><img src="img/oferta-mentoria.webp" alt="Mentoria com o Prof. Ismael Souto" loading="lazy" decoding="async"></div><div class="rb"><h3>Mentoria com o Prof. Ismael Souto</h3><p>Acompanhamento durante todo o seu preparo para orientar, corrigir e apoiar em cada etapa.</p><s>R$ 1.997</s></div></div>
-        <div class="rcard rv d1"><div class="rimg"><img src="img/oferta-plano.webp" alt="Plano de Estudos Individualizado" loading="lazy" decoding="async"></div><div class="rb"><h3>Plano de Estudos Individualizado</h3><p>Cronograma de acordo com seu tempo, nível e objetivos: saiba exatamente o que estudar a cada dia.</p><s>R$ 397</s></div></div>
-        <div class="rcard rv"><div class="rimg"><img src="img/oferta-flashcards.webp" alt="Flashcards" loading="lazy" decoding="async"></div><div class="rb"><h3>Flashcards</h3><p>Repetição espaçada para revisar em qualquer lugar e a qualquer hora.</p><s>R$ 197</s></div></div>
-        <div class="rcard rv d1"><div class="rimg"><img src="img/oferta-mapas.webp" alt="Mapas Mentais" loading="lazy" decoding="async"></div><div class="rb"><h3>Mapas Mentais</h3><p>Mapas de cada aula, visuais e diretos, para fixar o conteúdo com muito mais rapidez.</p><s>R$ 197</s></div></div>
-        <div class="rcard rv"><div class="rimg"><img src="img/oferta-hackeando.webp" alt="Hackeando a Banca" loading="lazy" decoding="async"></div><div class="rb"><h3>Hackeando a Banca</h3><p>Os padrões da banca, o que ela costuma cobrar e onde tenta derrubar os candidatos.</p><s>R$ 497</s></div></div>
+        <div class="rcard rv"><div class="rimg"><img src="img/oferta-curso.webp" srcset="img/oferta-curso-320.webp 320w, img/oferta-curso.webp 640w" sizes="(max-width:600px) 90vw, 280px" width="640" height="400" alt="Curso completo MARICÁ" loading="lazy" decoding="async"></div><div class="rb"><h3>Curso completo MARICÁ</h3><p>Aulas teóricas e de exercícios novas, gravadas especificamente para este curso, com conteúdo exclusivo e atualizado.</p><s>R$ 1.497</s></div></div>
+        <div class="rcard rv d1"><div class="rimg"><img src="img/oferta-questoes.webp" srcset="img/oferta-questoes-320.webp 320w, img/oferta-questoes.webp 640w" sizes="(max-width:600px) 90vw, 280px" width="640" height="400" alt="Banco de Questões Próprio" loading="lazy" decoding="async"></div><div class="rb"><h3>Banco de Questões Próprio</h3><p>Chega de pagar fortuna em plataformas: banco de questões exclusivo para identificar seus erros e evoluir até a prova.</p><s>R$ 297</s></div></div>
+        <div class="rcard rv"><div class="rimg"><img src="img/oferta-mentoria.webp" srcset="img/oferta-mentoria-320.webp 320w, img/oferta-mentoria.webp 640w" sizes="(max-width:600px) 90vw, 280px" width="640" height="400" alt="Mentoria com o Prof. Ismael Souto" loading="lazy" decoding="async"></div><div class="rb"><h3>Mentoria com o Prof. Ismael Souto</h3><p>Acompanhamento durante todo o seu preparo para orientar, corrigir e apoiar em cada etapa.</p><s>R$ 1.997</s></div></div>
+        <div class="rcard rv d1"><div class="rimg"><img src="img/oferta-plano.webp" srcset="img/oferta-plano-320.webp 320w, img/oferta-plano.webp 640w" sizes="(max-width:600px) 90vw, 280px" width="640" height="400" alt="Plano de Estudos Individualizado" loading="lazy" decoding="async"></div><div class="rb"><h3>Plano de Estudos Individualizado</h3><p>Cronograma de acordo com seu tempo, nível e objetivos: saiba exatamente o que estudar a cada dia.</p><s>R$ 397</s></div></div>
+        <div class="rcard rv"><div class="rimg"><img src="img/oferta-flashcards.webp" srcset="img/oferta-flashcards-320.webp 320w, img/oferta-flashcards.webp 640w" sizes="(max-width:600px) 90vw, 280px" width="640" height="400" alt="Flashcards" loading="lazy" decoding="async"></div><div class="rb"><h3>Flashcards</h3><p>Repetição espaçada para revisar em qualquer lugar e a qualquer hora.</p><s>R$ 197</s></div></div>
+        <div class="rcard rv d1"><div class="rimg"><img src="img/oferta-mapas.webp" srcset="img/oferta-mapas-320.webp 320w, img/oferta-mapas.webp 640w" sizes="(max-width:600px) 90vw, 280px" width="640" height="400" alt="Mapas Mentais" loading="lazy" decoding="async"></div><div class="rb"><h3>Mapas Mentais</h3><p>Mapas de cada aula, visuais e diretos, para fixar o conteúdo com muito mais rapidez.</p><s>R$ 197</s></div></div>
+        <div class="rcard rv"><div class="rimg"><img src="img/oferta-hackeando.webp" srcset="img/oferta-hackeando-320.webp 320w, img/oferta-hackeando.webp 640w" sizes="(max-width:600px) 90vw, 280px" width="640" height="400" alt="Hackeando a Banca" loading="lazy" decoding="async"></div><div class="rb"><h3>Hackeando a Banca</h3><p>Os padrões da banca, o que ela costuma cobrar e onde tenta derrubar os candidatos.</p><s>R$ 497</s></div></div>
         <div class="rcard plus rv"><div class="rb"><h3>+ Garantia de atualização pós-edital</h3><p>Saiu o edital? Qualquer mudança de conteúdo entra na sua área de membros sem custo.</p></div></div>
       </div>
       <p class="notfull rv">Mas você não vai pagar R$ 5.079!</p>
@@ -1159,6 +1159,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
   </div>
 </section>
 
+</main>
 <!-- ================= FOOTER ================= -->
 <footer class="foot notch center" style="--prev:var(--paper)">
   <div class="glow"></div>
@@ -1300,18 +1301,18 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{ if(!e.isIntersecting) return;
 const tl=$("#tl"), fill=$("#tl .fill"), steps=$$("#tl .st"), sticky=$("#sticky"), hero=$("#hero"), offer=$("#oferta"), prog=$("#progress");
 let ticking=false;
 const onScroll=()=>{
-  const h=document.documentElement, y=h.scrollTop, vh=innerHeight;
-  prog.style.width = (y/(h.scrollHeight-vh)*100)+"%";
-  const ob=offer.getBoundingClientRect();
-  sticky.classList.toggle("show", y>hero.offsetHeight*.8 && !(ob.top<vh && ob.bottom>0));
-  const r=tl.getBoundingClientRect(), mark=vh*.6;
+  const h=document.documentElement, y=h.scrollTop, vh=innerHeight, sh=h.scrollHeight, hh=hero.offsetHeight;
+  const ob=offer.getBoundingClientRect(), r=tl.getBoundingClientRect(), mark=vh*.6;
+  const on=steps.map(s=>{ const sr=s.getBoundingClientRect(); return sr.top+sr.height/2 < mark; });
   const p=Math.max(0,Math.min(1,(mark-r.top-20)/(r.height-40)));
+  prog.style.width = (y/(sh-vh)*100)+"%";
+  sticky.classList.toggle("show", y>hh*.8 && !(ob.top<vh && ob.bottom>0));
   fill.style.height = (p*(r.height-40))+"px";
-  steps.forEach(s=>{ const sr=s.getBoundingClientRect(); s.classList.toggle("on", sr.top+sr.height/2 < mark); });
+  steps.forEach((s,i)=>s.classList.toggle("on", on[i]));
   ticking=false;
 };
 addEventListener("scroll",()=>{ if(!ticking){ticking=true;requestAnimationFrame(onScroll)} },{passive:true});
-addEventListener("resize",onScroll); onScroll();
+addEventListener("resize",()=>requestAnimationFrame(onScroll)); addEventListener("load",()=>requestAnimationFrame(onScroll));
 
 
 /* Meta Pixel: eventos de clique */
@@ -1355,11 +1356,6 @@ const DEPOIMENTOS=[
   vids.forEach(v=>vo.observe(v));
 })();
 
-/* ===== PROVA DUQUE DE CAXIAS: salve o print em img/prova-duque-caxias.webp ===== */
-(()=>{ const im=$("#provaImg"), ph=$("#provaPh");
-  im.onload=()=>{ im.hidden=false; ph.remove(); }; im.onerror=()=>im.remove();
-  new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){ im.src="img/prova-duque-caxias.webp"; o.disconnect(); } },{rootMargin:"300px"}).observe($("#provaBox"));
-})();
 
 /* toasts */
 const tbox=$("#toasts"); let ti=0;

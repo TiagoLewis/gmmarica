@@ -12,20 +12,20 @@ const WX = "https://institutosouto.com.br/wp-content/webp-express/webp-images/up
 const IMGS = [
   [UP + "2026/08/ChatGPT-Image-Aug-28-2026-11_02_40-AM.png", "img/hero-desktop.webp", 1600, { q: 72 }],
   [UP + "2026/08/ChatGPT-Image-Aug-27-2026-09_49_15-AM.png", "img/hero-mobile.webp", 720, { q: 70, crop: { left: 0, top: 0, width: 978, height: 1027 } }],
-  [WX + "2026/08/ChatGPT-Image-Aug-29-2026-04_57_53-PM-1024x341.png.webp", "img/logo-gm-marica.webp", 680, { q: 80 }],
+  [WX + "2026/08/ChatGPT-Image-Aug-29-2026-04_57_53-PM-1024x341.png.webp", "img/logo-gm-marica.webp", 680, { q: 78, extra: [340] }],
   [WX + "2026/09/ChatGPT-Image-Sep-3-2026-11_03_12-AM-1-300x300.png.webp", "img/brasao.webp", 96, { q: 80 }],
   [WX + "2026/09/ChatGPT-Image-Sep-3-2026-11_03_12-AM-1-300x300.png.webp", "img/favicon.png", 64, { png: true }],
   [WX + "2026/09/ChatGPT-Image-Sep-3-2026-11_03_12-AM-1-300x300.png.webp", "img/apple-touch-icon.png", 180, { png: true }],
-  [WX + "2026/08/ChatGPT-Image-Aug-28-2026-11_34_01-AM-1-scaled.png.webp", "img/marica-1.webp", 800, { q: 70 }],
-  [WX + "2026/08/ChatGPT-Image-Aug-27-2026-09_49_15-AM-1-scaled.png.webp", "img/marica-2.webp", 800, { q: 70 }],
-  [WX + "2026/08/1-3-scaled.png.webp", "img/marica-3.webp", 800, { q: 70 }],
-  [WX + "2026/08/ChatGPT-Image-Aug-29-2026-03_57_37-PM.png.webp", "img/oferta-curso.webp", 640, { q: 72 }],
-  [WX + "2026/08/WhatsApp-Image-2026-08-26-at-12.16.40-1.jpeg.webp", "img/oferta-questoes.webp", 640, { q: 72 }],
-  [WX + "2026/08/ChatGPT-Image-Aug-26-2026-11_47_29-AM-2.png.webp", "img/oferta-mentoria.webp", 640, { q: 72 }],
-  [WX + "2026/08/ChatGPT-Image-Aug-26-2026-11_47_29-AM-3.png.webp", "img/oferta-plano.webp", 640, { q: 72 }],
-  [WX + "2026/08/ChatGPT-Image-Aug-26-2026-11_47_29-AM-1.png.webp", "img/oferta-mapas.webp", 640, { q: 72 }],
-  ["https://missao190.com.br/wp-content/uploads/2026/01/img-flashcards.webp", "img/oferta-flashcards.webp", 640, { q: 72 }],
-  ["https://missao190.com.br/wp-content/uploads/2026/01/img-hackeando-a-banca.webp", "img/oferta-hackeando.webp", 640, { q: 72 }],
+  [WX + "2026/08/ChatGPT-Image-Aug-28-2026-11_34_01-AM-1-scaled.png.webp", "img/marica-1.webp", 800, { q: 68, extra: [480] }],
+  [WX + "2026/08/ChatGPT-Image-Aug-27-2026-09_49_15-AM-1-scaled.png.webp", "img/marica-2.webp", 800, { q: 68, extra: [480] }],
+  [WX + "2026/08/1-3-scaled.png.webp", "img/marica-3.webp", 800, { q: 68, extra: [480] }],
+  [WX + "2026/08/ChatGPT-Image-Aug-29-2026-03_57_37-PM.png.webp", "img/oferta-curso.webp", 640, { q: 72, extra: [320] }],
+  [WX + "2026/08/WhatsApp-Image-2026-08-26-at-12.16.40-1.jpeg.webp", "img/oferta-questoes.webp", 640, { q: 72, extra: [320] }],
+  [WX + "2026/08/ChatGPT-Image-Aug-26-2026-11_47_29-AM-2.png.webp", "img/oferta-mentoria.webp", 640, { q: 72, extra: [320] }],
+  [WX + "2026/08/ChatGPT-Image-Aug-26-2026-11_47_29-AM-3.png.webp", "img/oferta-plano.webp", 640, { q: 72, extra: [320] }],
+  [WX + "2026/08/ChatGPT-Image-Aug-26-2026-11_47_29-AM-1.png.webp", "img/oferta-mapas.webp", 640, { q: 72, extra: [320] }],
+  ["https://missao190.com.br/wp-content/uploads/2026/01/img-flashcards.webp", "img/oferta-flashcards.webp", 640, { q: 72, extra: [320] }],
+  ["https://missao190.com.br/wp-content/uploads/2026/01/img-hackeando-a-banca.webp", "img/oferta-hackeando.webp", 640, { q: 72, extra: [320] }],
   [UP + "2026/09/bg2.webp", "img/bg-oferta.webp", 1600, { q: 62 }],
   [UP + "2026/08/ChatGPT-Image-Aug-27-2026-09_49_15-AM-2.png", "img/bg-preco.webp", 600, { q: 65 }],
   [UP + "2026/01/Artboard-4.png", "img/prof-ismael.webp", 686, { q: 75, crop: { left: 839, top: 0, width: 686, height: 857 } }],
@@ -61,6 +61,12 @@ await Promise.all(IMGS.map(async ([src, dest, w, o]) => {
   if (!cache.has(src)) cache.set(src, get(src));
   let img = sharp(await cache.get(src));
   if (o.crop) img = img.extract(o.crop);
+  if (o.extra) for (const ew of o.extra) {
+    const eb = await sharp(await cache.get(src)).resize({ width: ew, withoutEnlargement: true }).webp({ quality: o.q ?? 72, effort: 6 }).toBuffer();
+    const ed = dest.replace(/\.webp$/, `-${ew}.webp`);
+    await mkdir(dirname(`${OUT}/${ed}`), { recursive: true });
+    await writeFile(`${OUT}/${ed}`, eb); total += eb.length;
+  }
   img = img.resize({ width: w, withoutEnlargement: true });
   const buf = o.png ? await img.png({ compressionLevel: 9 }).toBuffer()
                     : await img.webp({ quality: o.q ?? 72, effort: 6 }).toBuffer();
