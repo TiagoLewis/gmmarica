@@ -1,7 +1,7 @@
 // Build da GM Maricá: baixa as imagens do WordPress do Instituto Souto,
 // converte para WebP no tamanho certo e gera a pasta dist/ servida pela Vercel.
 import sharp from "sharp";
-import { mkdir, cp, writeFile } from "node:fs/promises";
+import { mkdir, cp, writeFile, readFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
 const OUT = "dist";
@@ -74,4 +74,28 @@ await Promise.all(IMGS.map(async ([src, dest, w, o]) => {
   await writeFile(`${OUT}/${dest}`, buf);
   total += buf.length;
 }));
+
+// ---- fontes do Google servidas localmente (pasta fonts/), sem bloquear a renderização ----
+const FONT_CSS = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@700&display=swap";
+const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36";
+const css = (await (await fetch(FONT_CSS, { headers: { "User-Agent": UA } })).text());
+const blocks = [...css.matchAll(/\/\*\s*([\w-]+)\s*\*\/\s*(@font-face\s*\{[^}]*\})/g)].filter(m => m[1] === "latin").map(m => m[2]);
+if (!blocks.length) throw new Error("Não encontrei as fontes latin no CSS do Google");
+await mkdir(`${OUT}/fonts`, { recursive: true });
+const saved = new Map(); let fontCss = "", preload = "";
+for (const blk of blocks) {
+  const url = blk.match(/url\((https:[^)]+\.woff2)\)/)[1];
+  const fam = blk.match(/font-family:\s*'([^']+)'/)[1].replace(/\s+/g, "");
+  if (!saved.has(url)) {
+    const name = `fonts/${fam}-${saved.size + 1}.woff2`;
+    await writeFile(`${OUT}/${name}`, await get(url));
+    saved.set(url, name);
+    if (fam === "PlusJakartaSans") preload += `<link rel="preload" href="${name}" as="font" type="font/woff2" crossorigin>\n`;
+  }
+  fontCss += blk.replace(url, saved.get(url)).replace(/\s+/g, " ") + "\n";
+}
+const html = (await readFile(`${OUT}/index.html`, "utf8")).replace("<!--FONTS-->", `${preload}<style>${fontCss}</style>`);
+if (html.includes("<!--FONTS-->")) throw new Error("marcador de fontes não substituído");
+await writeFile(`${OUT}/index.html`, html);
+console.log(`Fontes locais: ${saved.size} arquivo(s)`);
 console.log(`OK: ${IMGS.length} imagens otimizadas (${(total / 1024).toFixed(0)} KB no total)`);

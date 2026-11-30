@@ -6,12 +6,8 @@
 <title>Mentoria GM Maricá | Instituto Souto</title>
 <meta name="description" content="Edital confirmado para 2026: Guarda Municipal de Maricá com salário de R$ 9.530,00 que pode chegar a R$ 11.000,00, sem limite de idade. Prepare-se com a Mentoria do Prof. Ismael Souto.">
 <meta name="theme-color" content="#000000">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="dns-prefetch" href="https://data.hub.la">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@700&display=swap">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet"></noscript>
+<!--FONTS-->
 <link rel="preload" as="image" href="img/hero-desktop.webp" media="(min-width:901px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero-mobile.webp" media="(max-width:900px)" fetchpriority="high">
 <link rel="preconnect" href="https://institutosouto.com.br">
@@ -668,6 +664,7 @@ details p{padding:0 22px 20px;color:var(--pmut);font-size:15px}
   .hero-img{right:calc((100vw - 1400px)/2);width:min(62%,1100px)}
   .hero-img img{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 28%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 28%,#000 82%,transparent 100%)}
 }
+main>section,main>.mwrap,footer.foot{content-visibility:auto;contain-intrinsic-size:auto 1100px}
 </style>
 <!-- Meta Pixel (carregamento adiado para nao pesar no topo da pagina) -->
 <script>
@@ -1243,9 +1240,10 @@ const $ = s=>document.querySelector(s), $$ = s=>[...document.querySelectorAll(s)
 const waURL = `https://wa.me/${WHATS}?text=${encodeURIComponent(WA_MSG)}`;
 $$(".js-wa").forEach(a=>{a.href=waURL;a.target="_blank";a.rel="noopener"});
 
-$("#aprTrack").innerHTML = [...APROVADOS,...APROVADOS].map(src=>`<div class="ap"><img src="${src}" alt="Aluno aprovado com o Prof. Ismael Souto" loading="lazy"><span>Aprovado</span></div>`).join("");
+const near=(el,fn)=>{const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();fn()}},{rootMargin:"600px 0px"});o.observe(el)};
+near($("#aprTrack"),()=>$("#aprTrack").innerHTML = [...APROVADOS,...APROVADOS].map(src=>`<div class="ap"><img src="${src}" alt="Aluno aprovado com o Prof. Ismael Souto" loading="lazy"><span>Aprovado</span></div>`).join(""));
 const row = arr=>[...arr.slice(0,14),...arr.slice(0,14)].map(s=>`<img src="${s}" alt="" loading="lazy">`).join("");
-$("#platBg").innerHTML = `<div class="row">${row(APROVADOS)}</div><div class="row rev">${row([...APROVADOS].reverse())}</div>`;
+near($("#platBg"),()=>$("#platBg").innerHTML = `<div class="row">${row(APROVADOS)}</div><div class="row rev">${row([...APROVADOS].reverse())}</div>`);
 
 $("#gcards").innerHTML = GIFS.map((g,i)=>`
   <article class="gcard rv ${i%2?'d1':''} ${g.wide?'wide':''}">
@@ -1312,7 +1310,7 @@ const onScroll=()=>{
   ticking=false;
 };
 addEventListener("scroll",()=>{ if(!ticking){ticking=true;requestAnimationFrame(onScroll)} },{passive:true});
-addEventListener("resize",()=>requestAnimationFrame(onScroll)); addEventListener("load",()=>requestAnimationFrame(onScroll));
+addEventListener("resize",()=>requestAnimationFrame(onScroll));
 
 
 /* Meta Pixel: eventos de clique */
