@@ -671,6 +671,10 @@ main>section,main>.mwrap,footer.foot{content-visibility:auto;contain-intrinsic-s
 .deco{position:relative;isolation:isolate;overflow:hidden}
 .deco>.gridbg,.deco>.gridbg{background-image:linear-gradient(rgba(140,180,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(140,180,255,.06) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 75% 65% at 50% 40%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse 75% 65% at 50% 40%,#000 25%,transparent 80%)}
 @media (max-width:700px){.gridbg{background-size:40px 40px}}
+.deco>.opsimg{position:absolute;inset:0 0 auto;height:min(100%,980px);z-index:-2;pointer-events:none;background:url("img/bg-operacional.webp") right top/cover no-repeat;opacity:.9;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent);mask-image:linear-gradient(180deg,#000 45%,transparent)}
+.deco>.opsimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,12,34,.85) 0%,rgba(4,12,34,.35) 55%,rgba(4,12,34,.15) 100%),linear-gradient(180deg,rgba(10,40,110,.25),transparent 60%)}
+@media (max-width:700px){.deco>.opsimg{background-image:url("img/bg-operacional-m.webp");background-position:center top;height:min(100%,760px);opacity:.75}.deco>.opsimg::after{background:linear-gradient(180deg,rgba(4,12,34,.2),rgba(4,12,34,.55))}}
+
 </style>
 <!-- Meta Pixel (carregamento adiado para nao pesar no topo da pagina) -->
 <script>
@@ -761,7 +765,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
 
 <main>
 <!-- ================= EDITAL ================= -->
-<section class="edital pad deco" id="edital"><div class="gridbg" aria-hidden="true"></div>
+<section class="edital pad deco" id="edital"><div class="opsimg" aria-hidden="true"></div><div class="gridbg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="mgal"><img src="img/marica-1.webp" srcset="img/marica-1-480.webp 480w, img/marica-1.webp 800w" sizes="(max-width:700px) 92vw, 370px" alt="Guarda Municipal de Maricá" loading="lazy" decoding="async" width="800" height="514"><img src="img/marica-2.webp" srcset="img/marica-2-480.webp 480w, img/marica-2.webp 800w" sizes="(max-width:700px) 92vw, 370px" alt="Guarda Municipal de Maricá" loading="lazy" decoding="async" width="800" height="514"><img src="img/marica-3.webp" srcset="img/marica-3-480.webp 480w, img/marica-3.webp 800w" sizes="(max-width:700px) 92vw, 370px" alt="Guarda Municipal de Maricá" loading="lazy" decoding="async" width="800" height="514"></div>
     <div class="ed-head">
@@ -920,7 +924,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
 </section>
 
 <!-- ================= METHOD ================= -->
-<section class="method pad notch deco" style="--prev:var(--paper)"><div class="gridbg" aria-hidden="true"></div>
+<section class="method pad notch deco" style="--prev:var(--paper)"><div class="opsimg" aria-hidden="true"></div><div class="gridbg" aria-hidden="true"></div>
   <div class="wrap center">
     <span class="eyebrow rv">// por que a maioria reprova</span>
     <p class="rv" style="color:var(--gray);font-size:14px;margin-bottom:10px"><b style="color:#fff">+4.000 alunos</b> aprovados com o Prof. Ismael Souto</p>
