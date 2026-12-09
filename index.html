@@ -669,10 +669,8 @@ main>section,main>.mwrap,footer.foot{content-visibility:auto;contain-intrinsic-s
 
 /* ---------- grade leve + imagens operacionais ---------- */
 .deco{position:relative;isolation:isolate;overflow:hidden}
-.deco>.gridbg,.deco>.opsbg{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.gridbg{background-image:linear-gradient(rgba(140,180,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(140,180,255,.06) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 75% 65% at 50% 40%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse 75% 65% at 50% 40%,#000 25%,transparent 80%)}
-.opsbg{background-size:cover;background-repeat:no-repeat;opacity:.09;filter:grayscale(1) contrast(1.15);mix-blend-mode:luminosity;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 70%,transparent)}
-@media (max-width:700px){.gridbg{background-size:40px 40px}.opsbg{opacity:.11}}
+.deco>.gridbg,.deco>.gridbg{background-image:linear-gradient(rgba(140,180,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(140,180,255,.06) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 75% 65% at 50% 40%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse 75% 65% at 50% 40%,#000 25%,transparent 80%)}
+@media (max-width:700px){.gridbg{background-size:40px 40px}}
 </style>
 <!-- Meta Pixel (carregamento adiado para nao pesar no topo da pagina) -->
 <script>
@@ -763,7 +761,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
 
 <main>
 <!-- ================= EDITAL ================= -->
-<section class="edital pad deco" id="edital"><div class="opsbg" aria-hidden="true" style="background-image:url(img/marica-1.webp);background-position:center 30%"></div><div class="gridbg" aria-hidden="true"></div>
+<section class="edital pad deco" id="edital"><div class="gridbg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="mgal"><img src="img/marica-1.webp" srcset="img/marica-1-480.webp 480w, img/marica-1.webp 800w" sizes="(max-width:700px) 92vw, 370px" alt="Guarda Municipal de Maricá" loading="lazy" decoding="async" width="800" height="514"><img src="img/marica-2.webp" srcset="img/marica-2-480.webp 480w, img/marica-2.webp 800w" sizes="(max-width:700px) 92vw, 370px" alt="Guarda Municipal de Maricá" loading="lazy" decoding="async" width="800" height="514"><img src="img/marica-3.webp" srcset="img/marica-3-480.webp 480w, img/marica-3.webp 800w" sizes="(max-width:700px) 92vw, 370px" alt="Guarda Municipal de Maricá" loading="lazy" decoding="async" width="800" height="514"></div>
     <div class="ed-head">
@@ -922,7 +920,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
 </section>
 
 <!-- ================= METHOD ================= -->
-<section class="method pad notch deco" style="--prev:var(--paper)"><div class="opsbg" aria-hidden="true" style="background-image:url(img/marica-3.webp);background-position:center"></div><div class="gridbg" aria-hidden="true"></div>
+<section class="method pad notch deco" style="--prev:var(--paper)"><div class="gridbg" aria-hidden="true"></div>
   <div class="wrap center">
     <span class="eyebrow rv">// por que a maioria reprova</span>
     <p class="rv" style="color:var(--gray);font-size:14px;margin-bottom:10px"><b style="color:#fff">+4.000 alunos</b> aprovados com o Prof. Ismael Souto</p>
@@ -955,7 +953,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
 </section>
 
 <!-- ================= OPORTUNIDADE ================= -->
-<section class="light white pad notch deco" style="--prev:var(--bg)"><div class="opsbg" aria-hidden="true" style="background-image:url(img/marica-2.webp);background-position:center"></div><div class="gridbg" aria-hidden="true"></div>
+<section class="light white pad notch deco" style="--prev:var(--bg)"><div class="gridbg" aria-hidden="true"></div>
   <div class="wrap ogrid">
     <div>
       <span class="eyebrow rv">// sua grande oportunidade</span>
