@@ -673,8 +673,22 @@ main>section,main>.mwrap,footer.foot{content-visibility:auto;contain-intrinsic-s
 @media (max-width:700px){.gridbg{background-size:40px 40px}}
 .deco>.opsimg{position:absolute;inset:0 0 auto;height:min(100%,980px);z-index:-2;pointer-events:none;background:url("img/bg-operacional.webp") right top/cover no-repeat;opacity:.9;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent);mask-image:linear-gradient(180deg,#000 45%,transparent)}
 .deco>.opsimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,12,34,.85) 0%,rgba(4,12,34,.35) 55%,rgba(4,12,34,.15) 100%),linear-gradient(180deg,rgba(10,40,110,.25),transparent 60%)}
+.deco>.opsimg.flip{transform:scaleX(-1)}
 @media (max-width:700px){.deco>.opsimg{background-image:url("img/bg-operacional-m.webp");background-position:center top;height:min(100%,760px);opacity:.75}.deco>.opsimg::after{background:linear-gradient(180deg,rgba(4,12,34,.2),rgba(4,12,34,.55))}}
 
+
+/* ---------- selo vermelho + botão verde brilhoso ---------- */
+.topbar .tag.ed{background:#d3141f;color:#fff;box-shadow:0 0 0 2px var(--bg),0 6px 18px -6px rgba(211,20,31,.8)}
+.topbar .tag.ed .dot{background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7)}
+.topbar .sli{color:#c10f1a;font-weight:900;letter-spacing:.02em}
+.hchips>span.sli-chip{background:#d3141f;color:#fff;font-weight:800;letter-spacing:.06em;border-radius:999px;border-left:0}
+.hchips>span.sli-chip+span{border-left:0}
+a.btn:not(.wa):not(.ghost){color:#fff;border:1.2px solid rgba(208,252,3,.25);background:radial-gradient(67.54% 100.03% at 50% 0%,#D0FC03 0%,#99BA02 25.48%,#677F01 62.5%,#4C5F01 100%);box-shadow:0 6px 23px 0 rgba(103,127,1,.25),0 14px 54px 0 rgba(103,127,1,.55),inset 0 1px 0 rgba(255,255,255,.35);text-shadow:0 1px 2px rgba(40,50,0,.55);animation:pulsaBtn 2s ease-in-out infinite}
+a.btn:not(.wa):not(.ghost):hover{box-shadow:0 8px 26px 0 rgba(103,127,1,.35),0 18px 60px 0 rgba(153,186,2,.6),inset 0 1px 0 rgba(255,255,255,.4)}
+a.btn:not(.wa):not(.ghost) .ic{background:rgba(20,28,0,.55);color:#D0FC03}
+@supports (color:color(display-p3 1 1 1)){a.btn:not(.wa):not(.ghost){background:radial-gradient(67.54% 100.03% at 50% 0%,color(display-p3 .851 .9843 .3176) 0%,color(display-p3 .6237 .7238 .2247) 25.48%,color(display-p3 .4237 .4947 .143) 62.5%,color(display-p3 .3137 .3686 .098) 100%)}}
+@keyframes pulsaBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@media (prefers-reduced-motion:reduce){a.btn:not(.wa):not(.ghost){animation:none}}
 </style>
 <!-- Meta Pixel (carregamento adiado para nao pesar no topo da pagina) -->
 <script>
@@ -730,7 +744,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
 
 <div class="topbar">
   <span class="tag ed"><span class="dot"></span>CONCURSO CONFIRMADO PELO PREFEITO</span>
-  <span class="txt"><b>até R$ 9.530</b> por mês · <b>sem limite de idade</b> · comece antes da concorrência</span>
+  <span class="txt"><b>até R$ 9.530</b> por mês · <b class="sli">SEM LIMITE DE IDADE</b> · comece antes da concorrência</span>
   <a href="#preco">Garantir minha vaga <svg width="13" height="13"><use href="#i-arrow"/></svg></a>
 </div>
 
@@ -743,7 +757,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
     <div class="hero-txt">
       <div class="hchips">
         <span><img class="bdg" src="img/brasao.webp" alt="" width="22" height="22"><b>GM</b> · Maricá</span>
-        <span>Sem limite de idade</span>
+        <span class="sli-chip">SEM LIMITE DE IDADE</span>
         <span><img src="img/avatar-ismael.webp" alt="" width="22" height="22" fetchpriority="low" decoding="async">@profismaelsouto</span>
       </div>
       <img class="mlogo rv" src="img/logo-gm-marica.webp" srcset="img/logo-gm-marica-340.webp 340w, img/logo-gm-marica.webp 680w" sizes="(max-width:600px) 260px, 340px" alt="Guarda Municipal de Maricá" width="1024" height="341" decoding="async">
@@ -846,7 +860,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
   </div>
 </section>
 
-<section class="light pad focus notch deco" style="--prev:var(--paper2)"><div class="gridbg" aria-hidden="true"></div>
+<section class="light pad focus notch deco" style="--prev:var(--paper2)"><div class="opsimg flip" aria-hidden="true"></div><div class="gridbg" aria-hidden="true"></div>
   <div class="wrap">
     <span class="pill rv"><i><svg><use href="#i-target"/></svg></i>O que é o preparatório</span>
     <div class="focus-head">
@@ -957,7 +971,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
 </section>
 
 <!-- ================= OPORTUNIDADE ================= -->
-<section class="light white pad notch deco" style="--prev:var(--bg)"><div class="gridbg" aria-hidden="true"></div>
+<section class="light white pad notch deco" style="--prev:var(--bg)"><div class="opsimg" aria-hidden="true"></div><div class="gridbg" aria-hidden="true"></div>
   <div class="wrap ogrid">
     <div>
       <span class="eyebrow rv">// sua grande oportunidade</span>
@@ -1121,7 +1135,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
 </section>
 
 <!-- ================= FAQ ================= -->
-<section class="light pad notch deco" style="--prev:var(--bg)"><div class="gridbg" aria-hidden="true"></div>
+<section class="light pad notch deco" style="--prev:var(--bg)"><div class="opsimg flip" aria-hidden="true"></div><div class="gridbg" aria-hidden="true"></div>
   <div class="wrap fgrid">
     <div class="fside">
       <span class="eyebrow rv">// tire suas dúvidas</span>
