@@ -229,11 +229,11 @@ h1 .g,h2 .g{font-weight:800}
 /* ---------- PLATAFORMA ---------- */
 .plat{background:var(--bg);overflow:hidden}
 .plat-stage{position:relative;padding:110px 0 30px;text-align:center}
-.plat-bg{position:absolute;inset:0 0 auto;height:620px;display:flex;flex-direction:column;gap:10px;opacity:.2;filter:grayscale(.35) brightness(.8);-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 100%),linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 40%,transparent 100%),linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-composite:intersect;pointer-events:none}
+.plat-bg{position:absolute;inset:0 0 auto;height:620px;display:flex;flex-direction:column;gap:10px;opacity:.34;filter:grayscale(.2) brightness(.95);-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 100%),linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 40%,transparent 100%),linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-composite:intersect;pointer-events:none}
 .plat-bg .row{display:flex;gap:10px;width:max-content;animation:slide 60s linear infinite}
 .plat-bg .row.rev{animation-direction:reverse;animation-duration:70s}
 .plat-bg img{width:220px;height:280px;object-fit:cover;border-radius:12px;flex:none}
-.plat-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(2,8,26,.2),rgba(2,8,26,.7) 70%)}
+.plat-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(2,8,26,.08),rgba(2,8,26,.45) 72%)}
 .stage{position:relative;width:min(820px,94%);margin:0 auto;z-index:2}
 .laptop{position:relative;width:76%;margin:0 auto;z-index:3}
 .rock{position:relative;width:96%;margin:-10px auto 0;filter:brightness(.68) contrast(1.08);z-index:2;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
@@ -666,6 +666,13 @@ details p{padding:0 22px 20px;color:var(--pmut);font-size:15px}
   .hero-img img{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 28%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 28%,#000 82%,transparent 100%)}
 }
 main>section,main>.mwrap,footer.foot{content-visibility:auto;contain-intrinsic-size:auto 1100px}
+
+/* ---------- grade leve + imagens operacionais ---------- */
+.deco{position:relative;isolation:isolate;overflow:hidden}
+.deco>.gridbg,.deco>.opsbg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.gridbg{background-image:linear-gradient(rgba(140,180,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(140,180,255,.06) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 75% 65% at 50% 40%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse 75% 65% at 50% 40%,#000 25%,transparent 80%)}
+.opsbg{background-size:cover;background-repeat:no-repeat;opacity:.09;filter:grayscale(1) contrast(1.15);mix-blend-mode:luminosity;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 70%,transparent)}
+@media (max-width:700px){.gridbg{background-size:40px 40px}.opsbg{opacity:.11}}
 </style>
 <!-- Meta Pixel (carregamento adiado para nao pesar no topo da pagina) -->
 <script>
@@ -756,7 +763,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
 
 <main>
 <!-- ================= EDITAL ================= -->
-<section class="edital pad" id="edital">
+<section class="edital pad deco" id="edital"><div class="opsbg" aria-hidden="true" style="background-image:url(img/marica-1.webp);background-position:center 30%"></div><div class="gridbg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="mgal"><img src="img/marica-1.webp" srcset="img/marica-1-480.webp 480w, img/marica-1.webp 800w" sizes="(max-width:700px) 92vw, 370px" alt="Guarda Municipal de Maricá" loading="lazy" decoding="async" width="800" height="514"><img src="img/marica-2.webp" srcset="img/marica-2-480.webp 480w, img/marica-2.webp 800w" sizes="(max-width:700px) 92vw, 370px" alt="Guarda Municipal de Maricá" loading="lazy" decoding="async" width="800" height="514"><img src="img/marica-3.webp" srcset="img/marica-3-480.webp 480w, img/marica-3.webp 800w" sizes="(max-width:700px) 92vw, 370px" alt="Guarda Municipal de Maricá" loading="lazy" decoding="async" width="800" height="514"></div>
     <div class="ed-head">
@@ -837,7 +844,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
   </div>
 </section>
 
-<section class="light pad focus notch" style="--prev:var(--paper2)">
+<section class="light pad focus notch deco" style="--prev:var(--paper2)"><div class="gridbg" aria-hidden="true"></div>
   <div class="wrap">
     <span class="pill rv"><i><svg><use href="#i-target"/></svg></i>O que é o preparatório</span>
     <div class="focus-head">
@@ -872,7 +879,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
   <div class="wrap dhead">
     <span class="eyebrow rv">// depoimentos</span>
     <h3 class="rv d1">Ouça quem estudou com o Instituto Souto <b class="g">e foi aprovado</b></h3>
-    <p class="rv d2">Junte-se à <b>tropa de aprovados</b> do curso nº 1 em aprovações para <b>Guardas Municipais no Rio de Janeiro</b>.</p>
+    <p class="rv d2">Junte-se à <b>tropa de aprovados</b> do curso nº 1 em aprovações para <b>Guardas Municipais no Rio de Janeiro</b>, inclusive aprovados na <b>Guarda Municipal de Duque de Caxias</b>.</p>
   </div>
   <div class="depos" id="depos"></div>
   <div class="center" style="margin-top:44px">
@@ -903,7 +910,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
 </section>
 
 <!-- ================= JORNADA ================= -->
-<section class="light pad notch" style="--prev:var(--bg)">
+<section class="light pad notch deco" style="--prev:var(--bg)"><div class="gridbg" aria-hidden="true"></div>
   <div class="wrap center">
     <span class="eyebrow rv">// sua jornada</span>
     <h2 class="rv d1">Do zero até a <b class="g">sua farda</b></h2>
@@ -915,7 +922,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
 </section>
 
 <!-- ================= METHOD ================= -->
-<section class="method pad notch" style="--prev:var(--paper)">
+<section class="method pad notch deco" style="--prev:var(--paper)"><div class="opsbg" aria-hidden="true" style="background-image:url(img/marica-3.webp);background-position:center"></div><div class="gridbg" aria-hidden="true"></div>
   <div class="wrap center">
     <span class="eyebrow rv">// por que a maioria reprova</span>
     <p class="rv" style="color:var(--gray);font-size:14px;margin-bottom:10px"><b style="color:#fff">+4.000 alunos</b> aprovados com o Prof. Ismael Souto</p>
@@ -948,7 +955,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
 </section>
 
 <!-- ================= OPORTUNIDADE ================= -->
-<section class="light white pad notch" style="--prev:var(--bg)">
+<section class="light white pad notch deco" style="--prev:var(--bg)"><div class="opsbg" aria-hidden="true" style="background-image:url(img/marica-2.webp);background-position:center"></div><div class="gridbg" aria-hidden="true"></div>
   <div class="wrap ogrid">
     <div>
       <span class="eyebrow rv">// sua grande oportunidade</span>
@@ -990,7 +997,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
 <div class="mwrap" aria-hidden="true"><div class="marquee"><div class="mt" id="mq"></div></div></div>
 
 <!-- ================= OFERTA ================= -->
-<section class="offer pad" id="oferta">
+<section class="offer pad deco" id="oferta"><div class="gridbg" aria-hidden="true"></div>
   <div class="wrap fitwrap">
     <div class="center"><span class="eyebrow rv">// antes de garantir sua vaga</span>
     <h2 class="rv d1" style="font-size:clamp(28px,3.6vw,44px)">Este preparatório <b class="g">é para você?</b></h2></div>
@@ -1112,7 +1119,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
 </section>
 
 <!-- ================= FAQ ================= -->
-<section class="light pad notch" style="--prev:var(--bg)">
+<section class="light pad notch deco" style="--prev:var(--bg)"><div class="gridbg" aria-hidden="true"></div>
   <div class="wrap fgrid">
     <div class="fside">
       <span class="eyebrow rv">// tire suas dúvidas</span>
@@ -1121,7 +1128,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
       <div class="help rv d3">
         <h3>Ainda tem dúvidas?</h3>
         <p>Fale diretamente com o suporte do Instituto Souto e dê o próximo passo rumo à sua farda.</p>
-        <a class="btn wa js-wa" href="https://wa.me/5521966416464?text=Ol%C3%A1!%20Vim%20da%20p%C3%A1gina%20da%20GM%20Maric%C3%A1%20e%20gostaria%20de%20adquirir%20o%20curso." target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-wa"/></svg></span>Falar com o suporte</a>
+        <a class="btn wa js-wa" href="https://wa.me/5521966416464?text=Ol%C3%A1!%20Vim%20da%20p%C3%A1gina%20da%20GM%20Maric%C3%A1%20e%20gostaria%20de%20adquirir%20o%20preparat%C3%B3rio." target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-wa"/></svg></span>Falar com o suporte</a>
       </div>
     </div>
     <div>
@@ -1150,7 +1157,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
     <p class="lead rv d2" style="margin:0 auto 32px">Comece hoje sua rotina de estudos com o Preparatório GM Maricá e chegue competitivo no dia da prova, à frente da concorrência.</p>
     <div class="cta-row rv d3">
       <a class="btn" href="#preco"><span class="ic"><svg><use href="#i-shield"/></svg></span>Quero minha vaga por R$ 297</a>
-      <a class="btn wa js-wa" href="https://wa.me/5521966416464?text=Ol%C3%A1!%20Vim%20da%20p%C3%A1gina%20da%20GM%20Maric%C3%A1%20e%20gostaria%20de%20adquirir%20o%20curso." target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-wa"/></svg></span>Falar no WhatsApp</a>
+      <a class="btn wa js-wa" href="https://wa.me/5521966416464?text=Ol%C3%A1!%20Vim%20da%20p%C3%A1gina%20da%20GM%20Maric%C3%A1%20e%20gostaria%20de%20adquirir%20o%20preparat%C3%B3rio." target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-wa"/></svg></span>Falar no WhatsApp</a>
     </div>
     <p class="note rv">Caso tenha qualquer dúvida, nossa equipe estará à disposição para ajudar.</p>
 
@@ -1304,9 +1311,11 @@ $$('a[href*="pay.hub.la"]').forEach(a=>a.addEventListener('click',()=>px('Initia
 $$('.js-wa').forEach(a=>a.addEventListener('click',()=>px('Contact')));
 
 /* ===== DEPOIMENTOS EM VIDEO (hospedados no site oficial do Instituto Souto) ===== */
+const DEP_SO="https://siteoficial.institutosouto.com.br";
 const DEP="https://institutosouto.com.br/wp-content/uploads/2025/11/";
-const DEP_P="https://institutosouto.com.br/wp-content/webp-express/webp-images/uploads/2025/11/";
 const DEPOIMENTOS=[
+  {n:"gm1",t:"Aprovado",c:"GM Duque de Caxias",gm:1,v:DEP_SO+"/video/dep1.mp4",p:DEP_SO+"/img/dep1-poster.webp"},
+  {n:"gm2",t:"Aprovada",c:"GM Duque de Caxias",gm:1,v:DEP_SO+"/video/dep2.mp4",p:DEP_SO+"/img/dep2-poster.webp"},
   {n:1,t:"Aprovado",c:"Instituto Souto",v:DEP+"videoplayback.mp4",p:"img/depo/143043.webp"},
   {n:2,t:"Aprovado",c:"Instituto Souto",v:DEP+"videoplayback-1.mp4",p:"img/depo/143141.webp"},
   {n:3,t:"Aprovado",c:"Instituto Souto",v:DEP+"videoplayback-2.mp4",p:"img/depo/143214.webp"},
@@ -1317,7 +1326,7 @@ const DEPOIMENTOS=[
     <video playsinline preload="none" data-poster="${d.p}" data-src="${d.v}"></video>
     <span class="rec">REC · CAM ${String(i+1).padStart(2,"0")}</span>
     <span class="play"></span>
-    <figcaption class="cap">${d.idib?'<span class="idib">BANCA IDIB</span>':""}<b>${d.t}</b><small>${d.c}</small><br><span class="ouvir">🔊 Toque para ouvir</span></figcaption></figure>`).join("");
+    <figcaption class="cap">${d.gm?'<span class="idib">GUARDA MUNICIPAL</span>':""}<b>${d.t}</b><small>${d.c}</small><br><span class="ouvir">🔊 Toque para ouvir</span></figcaption></figure>`).join("");
   const vids=[...box.querySelectorAll("video")];
   /* capa so carrega quando o card chega perto da tela */
   const po=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.poster=e.target.dataset.poster; po.unobserve(e.target);} }),{rootMargin:"200px"});
